@@ -1,0 +1,2704 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LearnSpace</title>
+
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%237c6af7'/%3E%3Cstop offset='1' stop-color='%232dd4bf'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%230f0f13'/%3E%3Cpath d='M18 20c0-2.2 1.8-4 4-4h20c2.2 0 4 1.8 4 4v26c0 1.1-.9 2-2 2H24c-3.3 0-6 2.7-6 6V20z' fill='url(%23g)' opacity='0.95'/%3E%3Cpath d='M22 24h20v4H22v-4zm0 8h20v4H22v-4zm0 8h14v4H22v-4z' fill='%230b1220' opacity='0.55'/%3E%3C/svg%3E"
+    />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/quill@1.3.7/dist/quill.snow.css"
+    />
+
+    <style>
+      :root {
+        --bg: #0f0f13;
+        --surface: #1a1a22;
+        --surface-2: #22222e;
+        --border: #2e2e3e;
+        --text: #e8e8f0;
+        --text-muted: #6e6e8a;
+        --accent: #7c6af7;
+        --accent-hover: #9585ff;
+
+        --radius: 18px;
+        --radius-sm: 14px;
+        --shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
+        --shadow-soft: 0 10px 26px rgba(0, 0, 0, 0.35);
+        --maxw: 1400px;
+
+        --violet: #7c6af7;
+        --teal: #2dd4bf;
+        --coral: #f97066;
+        --amber: #fbbf24;
+        --sky: #38bdf8;
+        --rose: #fb7185;
+
+        --note: #5aa7ff;
+        --definition: #fbbf24;
+        --example: #2dd4bf;
+        --quiz: #a78bfa;
+        --summary: #9aa0b5;
+        --danger: #ff5c7a;
+      }
+
+      html[data-theme="light"] {
+        --bg: #f6f7fb;
+        --surface: rgba(255, 255, 255, 0.82);
+        --surface-2: rgba(255, 255, 255, 0.9);
+        --border: rgba(16, 24, 40, 0.12);
+        --text: #0b1220;
+        --text-muted: rgba(11, 18, 32, 0.62);
+        --accent: #5b4bff;
+        --accent-hover: #6a5cff;
+
+        --shadow: 0 18px 50px rgba(16, 24, 40, 0.12);
+        --shadow-soft: 0 10px 26px rgba(16, 24, 40, 0.1);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        height: 100%;
+      }
+
+      body {
+        margin: 0;
+        font-family: "DM Sans", system-ui, -apple-system, Segoe UI, Roboto, Ubuntu,
+          Cantarell, Noto Sans, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+        color: var(--text);
+        background: radial-gradient(
+            1000px 600px at 20% -20%,
+            rgba(124, 106, 247, 0.22),
+            transparent 55%
+          ),
+          radial-gradient(900px 550px at 100% 0%, rgba(45, 212, 191, 0.16), transparent 60%),
+          var(--bg);
+        transition: background 180ms ease, color 180ms ease;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      button,
+      input,
+      textarea {
+        font: inherit;
+        color: inherit;
+      }
+
+      .app {
+        min-height: 100%;
+        display: flex;
+        justify-content: center;
+      }
+
+      .container {
+        width: 100%;
+        max-width: var(--maxw);
+        margin: 0 auto;
+        padding: 22px 18px 46px;
+      }
+
+      .topbar {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 14px;
+        margin-bottom: 18px;
+      }
+
+      .brand h1 {
+        margin: 0;
+        font-family: "Playfair Display", serif;
+        font-size: 34px;
+        letter-spacing: 0.2px;
+        line-height: 1.05;
+      }
+
+      .brand p {
+        margin: 8px 0 0;
+        color: var(--text-muted);
+        font-size: 14px;
+      }
+
+      .btn {
+        border: 1px solid var(--border);
+        background: linear-gradient(180deg, rgba(124, 106, 247, 0.18), rgba(124, 106, 247, 0.08));
+        color: var(--text);
+        padding: 10px 14px;
+        border-radius: 14px;
+        cursor: pointer;
+        transition: transform 150ms ease, box-shadow 150ms ease, background 150ms ease,
+          border-color 150ms ease;
+        box-shadow: 0 0 0 rgba(0, 0, 0, 0);
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        user-select: none;
+      }
+
+      .btn:hover {
+        transform: translateY(-1px);
+        box-shadow: var(--shadow-soft);
+        border-color: rgba(149, 133, 255, 0.35);
+        background: linear-gradient(180deg, rgba(149, 133, 255, 0.24), rgba(124, 106, 247, 0.12));
+      }
+
+      .btn:active {
+        transform: translateY(0px);
+      }
+
+      .btn.secondary {
+        background: transparent;
+      }
+
+      .btn.secondary:hover {
+        background: rgba(255, 255, 255, 0.04);
+        border-color: rgba(255, 255, 255, 0.16);
+      }
+
+      .btn.danger {
+        background: rgba(255, 92, 122, 0.12);
+        border-color: rgba(255, 92, 122, 0.22);
+      }
+
+      .btn.danger:hover {
+        background: rgba(255, 92, 122, 0.18);
+        border-color: rgba(255, 92, 122, 0.32);
+      }
+
+      .icon {
+        opacity: 0.95;
+      }
+
+      .muted {
+        color: var(--text-muted);
+      }
+
+      .crumbs {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 14px;
+        color: var(--text-muted);
+        font-size: 13px;
+        user-select: none;
+        flex-wrap: wrap;
+      }
+
+      .crumb {
+        padding: 6px 10px;
+        border-radius: 999px;
+        border: 1px solid transparent;
+        cursor: pointer;
+        transition: background 150ms ease, border-color 150ms ease, color 150ms ease;
+      }
+
+      .crumb:hover {
+        background: rgba(255, 255, 255, 0.04);
+        border-color: rgba(255, 255, 255, 0.08);
+        color: var(--text);
+      }
+
+      .crumb.current {
+        cursor: default;
+        border-color: rgba(255, 255, 255, 0.08);
+      }
+
+      .crumb.current:hover {
+        background: transparent;
+        color: var(--text-muted);
+      }
+
+      .sep {
+        opacity: 0.6;
+      }
+
+      .screen {
+        display: none;
+        opacity: 0;
+        transform: translateY(10px);
+        transition: opacity 200ms ease, transform 200ms ease;
+      }
+
+      .screen.active {
+        display: block;
+      }
+
+      .screen.visible {
+        opacity: 1;
+        transform: translateY(0px);
+      }
+
+      .panel {
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.02));
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 16px;
+      }
+
+      html[data-theme="light"] .panel,
+      html[data-theme="light"] .card,
+      html[data-theme="light"] .content-block,
+      html[data-theme="light"] .modal,
+      html[data-theme="light"] .toast {
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.72));
+      }
+
+      html[data-theme="light"] .btn.secondary:hover {
+        background: rgba(16, 24, 40, 0.04);
+        border-color: rgba(16, 24, 40, 0.14);
+      }
+
+      .grid {
+        display: grid;
+        gap: 12px;
+      }
+
+      .subjects-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      @media (min-width: 768px) {
+        .container {
+          padding: 28px 24px 60px;
+        }
+        .subjects-grid {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+      }
+
+      @media (min-width: 1200px) {
+        .subjects-grid {
+          grid-template-columns: repeat(4, minmax(0, 1fr));
+        }
+      }
+
+      .card {
+        position: relative;
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.02));
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 14px 14px 12px;
+        cursor: pointer;
+        transition: transform 150ms ease, box-shadow 150ms ease, border-color 150ms ease;
+        box-shadow: 0 0 0 rgba(0, 0, 0, 0);
+        overflow: hidden;
+        user-select: none;
+        min-height: 92px;
+      }
+
+      .card:hover {
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-soft);
+        border-color: rgba(255, 255, 255, 0.14);
+      }
+
+      .accent-bar {
+        position: absolute;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        width: 6px;
+        background: var(--accent, var(--violet));
+        opacity: 0.95;
+      }
+
+      .subject-emoji {
+        font-size: 22px;
+        line-height: 1;
+        margin-bottom: 8px;
+      }
+
+      .subject-name {
+        font-weight: 700;
+        letter-spacing: 0.2px;
+      }
+
+      .subject-meta {
+        margin-top: 6px;
+        font-size: 12px;
+        color: var(--text-muted);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .pill {
+        font-size: 12px;
+        padding: 4px 9px;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        background: rgba(255, 255, 255, 0.03);
+        color: var(--text-muted);
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .page-title {
+        margin: 0 0 6px;
+        font-family: "Playfair Display", serif;
+        font-size: 28px;
+        letter-spacing: 0.2px;
+      }
+
+      .page-subtitle {
+        margin: 0 0 14px;
+        color: var(--text-muted);
+        font-size: 14px;
+      }
+
+      .row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .topic-card {
+        padding-left: 16px;
+      }
+
+      .topic-title {
+        margin: 0 0 6px;
+        font-weight: 800;
+        letter-spacing: 0.2px;
+      }
+
+      .topic-desc {
+        margin: 0;
+        color: var(--text-muted);
+        font-size: 13px;
+        line-height: 1.35;
+      }
+
+      .badge {
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.4px;
+        text-transform: uppercase;
+        padding: 6px 10px;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        background: rgba(255, 255, 255, 0.03);
+        color: var(--text-muted);
+        white-space: nowrap;
+      }
+
+      .badge.note {
+        border-color: rgba(90, 167, 255, 0.35);
+        color: rgba(90, 167, 255, 0.95);
+      }
+      .badge.definition {
+        border-color: rgba(251, 191, 36, 0.35);
+        color: rgba(251, 191, 36, 0.95);
+      }
+      .badge.example {
+        border-color: rgba(45, 212, 191, 0.35);
+        color: rgba(45, 212, 191, 0.95);
+      }
+      .badge.quiz {
+        border-color: rgba(167, 139, 250, 0.35);
+        color: rgba(167, 139, 250, 0.95);
+      }
+      .badge.summary {
+        border-color: rgba(154, 160, 181, 0.35);
+        color: rgba(154, 160, 181, 0.95);
+      }
+
+      .content-list {
+        display: grid;
+        gap: 12px;
+      }
+
+      .content-layout {
+        display: grid;
+        gap: 12px;
+        align-items: start;
+      }
+
+      .home-layout {
+        display: grid;
+        gap: 12px;
+        align-items: start;
+      }
+
+      @media (min-width: 980px) {
+        .home-layout {
+          grid-template-columns: 320px minmax(0, 1fr);
+          gap: 14px;
+        }
+      }
+
+      @media (min-width: 980px) {
+        .content-layout {
+          grid-template-columns: minmax(0, 1fr) 320px;
+        }
+      }
+
+      .sidebar {
+        border-radius: var(--radius);
+        border: 1px solid var(--border);
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.02));
+        padding: 12px;
+        position: sticky;
+        top: 18px;
+      }
+
+      .sidebar h3 {
+        margin: 4px 0 10px;
+        font-size: 14px;
+        letter-spacing: 0.3px;
+        text-transform: uppercase;
+        color: var(--text-muted);
+      }
+
+      .fav-list {
+        display: grid;
+        gap: 10px;
+      }
+
+      .fav-item {
+        border-radius: 14px;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        background: rgba(255, 255, 255, 0.03);
+        padding: 10px 10px;
+        cursor: pointer;
+        transition: transform 150ms ease, background 150ms ease, border-color 150ms ease;
+        user-select: none;
+      }
+
+      .fav-item:hover {
+        transform: translateY(-1px);
+        border-color: rgba(255, 255, 255, 0.18);
+        background: rgba(255, 255, 255, 0.05);
+      }
+
+      .fav-title {
+        font-weight: 800;
+        letter-spacing: 0.2px;
+        margin: 6px 0 0;
+        font-size: 13px;
+      }
+
+      .fav-sub {
+        margin: 6px 0 0;
+        font-size: 12px;
+        color: var(--text-muted);
+      }
+
+      .content-block {
+        opacity: 0;
+        transform: translateY(8px);
+        transition: opacity 220ms ease, transform 220ms ease;
+        border-radius: var(--radius);
+        border: 1px solid var(--border);
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.02));
+        padding: 14px;
+        overflow: hidden;
+        position: relative;
+      }
+
+      .content-block.show {
+        opacity: 1;
+        transform: translateY(0px);
+      }
+
+      .content-block .head {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 10px;
+      }
+
+      .content-actions {
+        display: inline-flex;
+        gap: 8px;
+        align-items: center;
+      }
+
+      .content-block h3 {
+        margin: 0;
+        font-size: 16px;
+        letter-spacing: 0.2px;
+      }
+
+      .content-block .body {
+        margin: 0;
+        color: rgba(232, 232, 240, 0.9);
+        line-height: 1.55;
+        white-space: pre-wrap;
+        word-break: break-word;
+      }
+
+      .content-block.note {
+        border-left: 6px solid rgba(90, 167, 255, 0.85);
+      }
+
+      .content-block.definition {
+        background: linear-gradient(180deg, rgba(251, 191, 36, 0.14), rgba(255, 255, 255, 0.02));
+        border-color: rgba(251, 191, 36, 0.25);
+      }
+
+      .content-block.definition h3 {
+        font-weight: 900;
+      }
+
+      .content-block.example {
+        border-left: 6px solid rgba(45, 212, 191, 0.85);
+      }
+
+      .content-block.example .body {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New",
+          monospace;
+        font-size: 13px;
+      }
+
+      .content-block.quiz {
+        background: linear-gradient(180deg, rgba(167, 139, 250, 0.18), rgba(255, 255, 255, 0.02));
+        border-color: rgba(167, 139, 250, 0.25);
+      }
+
+      .content-block.summary {
+        background: linear-gradient(180deg, rgba(154, 160, 181, 0.14), rgba(255, 255, 255, 0.02));
+        border-color: rgba(154, 160, 181, 0.22);
+      }
+
+      .content-block.summary .body {
+        font-style: italic;
+      }
+
+      .empty {
+        margin: 32px 0 10px;
+        padding: 28px 18px;
+        text-align: center;
+        border-radius: var(--radius);
+        border: 1px dashed rgba(255, 255, 255, 0.16);
+        background: rgba(255, 255, 255, 0.02);
+      }
+
+      .empty .illus {
+        font-size: 34px;
+        opacity: 0.95;
+        margin-bottom: 10px;
+      }
+
+      .empty .title {
+        margin: 0 0 8px;
+        font-family: "Playfair Display", serif;
+        font-size: 20px;
+      }
+
+      .empty .hint {
+        margin: 0;
+        color: var(--text-muted);
+        font-size: 14px;
+      }
+
+      .skeleton-grid {
+        display: grid;
+        gap: 12px;
+      }
+
+      .skeleton {
+        border-radius: var(--radius);
+        border: 1px solid var(--border);
+        background: linear-gradient(90deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.04));
+        background-size: 200% 100%;
+        animation: shimmer 1.1s linear infinite;
+        min-height: 92px;
+      }
+
+      @keyframes shimmer {
+        0% {
+          background-position: 0% 0%;
+        }
+        100% {
+          background-position: 200% 0%;
+        }
+      }
+
+      .modal-backdrop {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.5);
+        backdrop-filter: blur(10px);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 18px;
+        z-index: 50;
+      }
+
+      .modal-backdrop.open {
+        display: flex;
+      }
+
+      .modal {
+        width: min(560px, 100%);
+        border-radius: 20px;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        background: linear-gradient(180deg, rgba(26, 26, 34, 0.92), rgba(34, 34, 46, 0.92));
+        box-shadow: var(--shadow);
+        padding: 16px;
+        transform: scale(0.95);
+        opacity: 0;
+        transition: transform 180ms ease, opacity 180ms ease;
+        max-height: min(820px, calc(100vh - 48px));
+        overflow: auto;
+      }
+
+      html[data-theme="light"] .modal-backdrop {
+        background: rgba(16, 24, 40, 0.34);
+      }
+
+      .modal-backdrop.open .modal {
+        transform: scale(1);
+        opacity: 1;
+      }
+
+      .modal header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        margin-bottom: 10px;
+      }
+
+      .modal h2 {
+        margin: 0;
+        font-family: "Playfair Display", serif;
+        font-size: 22px;
+        letter-spacing: 0.2px;
+      }
+
+      .close-x {
+        width: 40px;
+        height: 40px;
+        border-radius: 14px;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        background: rgba(255, 255, 255, 0.03);
+        cursor: pointer;
+        transition: transform 150ms ease, background 150ms ease;
+      }
+
+      .close-x:hover {
+        background: rgba(255, 255, 255, 0.06);
+        transform: translateY(-1px);
+      }
+
+      .form {
+        display: grid;
+        gap: 12px;
+        margin-top: 10px;
+        min-height: 0;
+      }
+
+      .field label {
+        display: block;
+        font-size: 13px;
+        color: var(--text-muted);
+        margin-bottom: 6px;
+      }
+
+      .input,
+      .textarea {
+        width: 100%;
+        padding: 11px 12px;
+        border-radius: 14px;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        background: rgba(15, 15, 19, 0.4);
+        outline: none;
+        transition: border-color 150ms ease, box-shadow 150ms ease;
+      }
+
+      .textarea {
+        min-height: 108px;
+        resize: vertical;
+        line-height: 1.45;
+      }
+
+      .textarea.large {
+        min-height: 190px;
+      }
+
+      .input:focus,
+      .textarea:focus {
+        border-color: rgba(149, 133, 255, 0.55);
+        box-shadow: 0 0 0 4px rgba(124, 106, 247, 0.16);
+      }
+
+      .invalid {
+        border-color: rgba(255, 92, 122, 0.6) !important;
+        box-shadow: 0 0 0 4px rgba(255, 92, 122, 0.16) !important;
+      }
+
+      .picker {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .pick {
+        border-radius: 14px;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        background: rgba(255, 255, 255, 0.03);
+        padding: 10px 12px;
+        cursor: pointer;
+        transition: transform 150ms ease, border-color 150ms ease, background 150ms ease;
+        user-select: none;
+      }
+
+      .pick:hover {
+        transform: translateY(-1px);
+        border-color: rgba(255, 255, 255, 0.18);
+      }
+
+      .pick.selected {
+        border-color: rgba(149, 133, 255, 0.55);
+        background: rgba(124, 106, 247, 0.14);
+      }
+
+      .swatches .swatch {
+        width: 36px;
+        height: 36px;
+        border-radius: 14px;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        cursor: pointer;
+        transition: transform 150ms ease, box-shadow 150ms ease, outline-color 150ms ease;
+        box-shadow: 0 0 0 rgba(0, 0, 0, 0);
+        outline: 2px solid transparent;
+        outline-offset: 2px;
+      }
+
+      .swatches .swatch:hover {
+        transform: translateY(-1px);
+        box-shadow: var(--shadow-soft);
+      }
+
+      .swatches .swatch.selected {
+        outline-color: rgba(255, 255, 255, 0.7);
+      }
+
+      .tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .tab {
+        padding: 8px 10px;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        background: rgba(255, 255, 255, 0.03);
+        cursor: pointer;
+        transition: background 150ms ease, border-color 150ms ease, transform 150ms ease;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.3px;
+        text-transform: uppercase;
+        user-select: none;
+      }
+
+      .tab:hover {
+        transform: translateY(-1px);
+        border-color: rgba(255, 255, 255, 0.18);
+      }
+
+      .tab.active {
+        background: rgba(124, 106, 247, 0.14);
+        border-color: rgba(149, 133, 255, 0.55);
+      }
+
+      .modal footer {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 10px;
+        margin-top: 14px;
+        position: sticky;
+        bottom: -1px;
+        padding-top: 12px;
+        padding-bottom: 4px;
+        background: linear-gradient(180deg, transparent, rgba(26, 26, 34, 0.94) 34%, rgba(26, 26, 34, 0.98));
+        backdrop-filter: blur(8px);
+      }
+
+      html[data-theme="light"] .modal footer {
+        background: linear-gradient(180deg, transparent, rgba(255, 255, 255, 0.86) 34%, rgba(255, 255, 255, 0.94));
+      }
+
+      .hintline {
+        margin-top: 6px;
+        font-size: 12px;
+        color: var(--text-muted);
+      }
+
+      .toast {
+        position: fixed;
+        left: 50%;
+        bottom: 18px;
+        transform: translateX(-50%) translateY(10px);
+        opacity: 0;
+        pointer-events: none;
+        z-index: 60;
+        background: rgba(26, 26, 34, 0.92);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        border-radius: 999px;
+        padding: 10px 14px;
+        box-shadow: var(--shadow);
+        transition: opacity 200ms ease, transform 200ms ease;
+        font-size: 13px;
+        color: rgba(232, 232, 240, 0.92);
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .toast.show {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0px);
+      }
+
+      .tooltip {
+        position: absolute;
+        right: 12px;
+        top: 12px;
+        background: rgba(15, 15, 19, 0.92);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        border-radius: 14px;
+        padding: 10px 10px;
+        box-shadow: var(--shadow-soft);
+        z-index: 10;
+        display: none;
+        min-width: 200px;
+      }
+
+      .tooltip.open {
+        display: block;
+      }
+
+      .tooltip p {
+        margin: 0 0 10px;
+        font-size: 12px;
+        color: rgba(232, 232, 240, 0.92);
+        line-height: 1.35;
+      }
+
+      .tooltip .actions {
+        display: flex;
+        gap: 8px;
+        justify-content: flex-end;
+      }
+
+      .iconbtn {
+        width: 40px;
+        height: 40px;
+        border-radius: 14px;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        background: rgba(255, 255, 255, 0.03);
+        cursor: pointer;
+        transition: transform 150ms ease, background 150ms ease, border-color 150ms ease;
+        display: inline-grid;
+        place-items: center;
+        user-select: none;
+      }
+
+      .iconbtn:hover {
+        background: rgba(255, 255, 255, 0.06);
+        transform: translateY(-1px);
+        border-color: rgba(255, 255, 255, 0.18);
+      }
+
+      .iconbtn.danger {
+        border-color: rgba(255, 92, 122, 0.22);
+        background: rgba(255, 92, 122, 0.1);
+      }
+
+      .iconbtn.danger:hover {
+        border-color: rgba(255, 92, 122, 0.32);
+        background: rgba(255, 92, 122, 0.16);
+      }
+
+      .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border-width: 0;
+      }
+
+      /* Quill (rich editor) theming */
+      .ql-toolbar.ql-snow,
+      .ql-container.ql-snow {
+        border: 1px solid rgba(255, 255, 255, 0.12);
+      }
+      .ql-toolbar.ql-snow {
+        border-top-left-radius: 14px;
+        border-top-right-radius: 14px;
+        background: rgba(255, 255, 255, 0.03);
+      }
+      .ql-container.ql-snow {
+        border-bottom-left-radius: 14px;
+        border-bottom-right-radius: 14px;
+        background: rgba(15, 15, 19, 0.4);
+        min-height: 190px;
+        max-height: 320px;
+        overflow: hidden;
+      }
+
+      html[data-theme="light"] .ql-toolbar.ql-snow,
+      html[data-theme="light"] .ql-container.ql-snow {
+        border-color: rgba(16, 24, 40, 0.12);
+      }
+      html[data-theme="light"] .ql-toolbar.ql-snow {
+        background: rgba(255, 255, 255, 0.78);
+      }
+      html[data-theme="light"] .ql-container.ql-snow {
+        background: rgba(255, 255, 255, 0.82);
+      }
+      html[data-theme="light"] .ql-editor {
+        color: rgba(11, 18, 32, 0.92);
+      }
+      html[data-theme="light"] .ql-editor.ql-blank::before {
+        color: rgba(11, 18, 32, 0.45);
+      }
+      .ql-snow .ql-stroke,
+      .ql-snow .ql-fill,
+      .ql-snow .ql-picker {
+        color: rgba(232, 232, 240, 0.9);
+      }
+      .ql-snow .ql-picker-options {
+        background: rgba(26, 26, 34, 0.98);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+      }
+      .ql-editor {
+        color: rgba(232, 232, 240, 0.92);
+        overflow-y: auto;
+        max-height: 320px;
+        overflow-wrap: anywhere;
+        word-break: break-word;
+      }
+      .ql-editor.ql-blank::before {
+        color: rgba(110, 110, 138, 0.9);
+        font-style: normal;
+      }
+      .rich-body {
+        line-height: 1.65;
+        overflow-wrap: anywhere;
+        word-break: break-word;
+      }
+      .rich-body p {
+        margin: 0.55em 0;
+      }
+      .rich-body a {
+        word-break: break-all;
+      }
+      .rich-body pre {
+        padding: 10px 12px;
+        border-radius: 14px;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        background: rgba(15, 15, 19, 0.55);
+        overflow: auto;
+      }
+      .rich-body img,
+      .rich-body video {
+        max-width: 100%;
+        height: auto;
+      }
+      .rich-body blockquote {
+        margin: 0.6em 0;
+        padding-left: 12px;
+        border-left: 4px solid rgba(149, 133, 255, 0.5);
+        color: rgba(232, 232, 240, 0.86);
+      }
+      .meta-grid {
+        display: grid;
+        gap: 10px;
+        grid-template-columns: 1fr;
+      }
+      @media (min-width: 640px) {
+        .meta-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="app">
+      <main class="container" aria-live="polite">
+        <section id="screen-home" class="screen active visible" data-screen="home">
+          <div class="topbar">
+            <div class="brand">
+              <h1>LearnSpace</h1>
+              <p>Your offline learning space — subjects → topics → content.</p>
+            </div>
+            <div style="display:flex; gap:10px; align-items:center">
+              <button class="btn secondary" id="btn-theme" type="button" aria-label="Toggle theme">
+                <span class="icon" id="theme-icon">🌙</span>
+                <span id="theme-label">Dark</span>
+              </button>
+              <button class="btn" id="btn-add-subject" type="button">
+                <span class="icon">＋</span> Add Subject
+              </button>
+            </div>
+          </div>
+
+          <div id="home-loading" class="skeleton-grid subjects-grid" aria-label="Loading subjects">
+            <div class="skeleton"></div>
+            <div class="skeleton"></div>
+            <div class="skeleton"></div>
+            <div class="skeleton"></div>
+            <div class="skeleton"></div>
+            <div class="skeleton"></div>
+          </div>
+
+          <div id="home-empty" class="empty" hidden>
+            <div class="illus">🗂️</div>
+            <p class="title">No subjects yet</p>
+            <p class="hint">Create your first subject to start building your learning space.</p>
+          </div>
+
+          <div id="home-layout" class="home-layout" hidden>
+            <aside class="sidebar" aria-label="Favorites sidebar (home)">
+              <div class="row" style="margin-bottom:8px">
+                <h3 style="margin:0">★ Favorites</h3>
+                <span class="pill" id="home-fav-count">0</span>
+              </div>
+              <div id="home-fav-empty" class="empty" style="margin:0; padding:18px 14px" hidden>
+                <div class="illus">⭐</div>
+                <p class="title" style="margin-top:0">No favorites yet</p>
+                <p class="hint">Star any content to show it here.</p>
+              </div>
+              <div id="home-fav-list" class="fav-list" hidden></div>
+            </aside>
+
+            <div id="subjects-grid" class="grid subjects-grid"></div>
+          </div>
+        </section>
+
+        <section id="screen-subject" class="screen" data-screen="subject">
+          <div class="crumbs" id="crumbs-subject"></div>
+
+          <div class="row" style="margin-bottom: 14px">
+            <div>
+              <h2 class="page-title" id="subject-heading">Subject</h2>
+              <p class="page-subtitle" id="subject-subtitle">Pick a topic or add a new one.</p>
+            </div>
+            <button class="btn" id="btn-add-topic" type="button">
+              <span class="icon">＋</span> Add Topic
+            </button>
+          </div>
+
+          <div id="subject-loading" class="skeleton-grid" aria-label="Loading topics">
+            <div class="skeleton" style="min-height: 98px"></div>
+            <div class="skeleton" style="min-height: 98px"></div>
+            <div class="skeleton" style="min-height: 98px"></div>
+          </div>
+
+          <div id="subject-empty" class="empty" hidden>
+            <div class="illus">🧭</div>
+            <p class="title">No topics yet</p>
+            <p class="hint">Add a topic to organize what you want to learn.</p>
+          </div>
+
+          <div id="topics-list" class="grid" hidden></div>
+        </section>
+
+        <section id="screen-content" class="screen" data-screen="content">
+          <div class="crumbs" id="crumbs-content"></div>
+
+          <div class="row" style="margin-bottom: 14px">
+            <div>
+              <h2 class="page-title" id="topic-heading">Topic</h2>
+              <p class="page-subtitle" id="topic-subtitle">
+                Add notes, definitions, examples, quizzes, and summaries — all offline.
+              </p>
+            </div>
+            <button class="btn" id="btn-add-content" type="button">
+              <span class="icon">＋</span> Add Content
+            </button>
+          </div>
+
+          <div id="content-loading" class="skeleton-grid" aria-label="Loading content">
+            <div class="skeleton" style="min-height: 120px"></div>
+            <div class="skeleton" style="min-height: 120px"></div>
+            <div class="skeleton" style="min-height: 120px"></div>
+          </div>
+
+          <div id="content-empty" class="empty" hidden>
+            <div class="illus">📝</div>
+            <p class="title">No content yet</p>
+            <p class="hint">Add your first content block to start learning.</p>
+          </div>
+
+          <div id="content-layout" class="content-layout" hidden>
+            <div id="content-list" class="content-list"></div>
+            <aside class="sidebar" aria-label="Favorites sidebar">
+              <div class="row" style="margin-bottom:8px">
+                <h3 style="margin:0">★ Favorites</h3>
+                <span class="pill" id="fav-count">0</span>
+              </div>
+              <div id="fav-empty" class="empty" style="margin:0; padding:18px 14px" hidden>
+                <div class="illus">⭐</div>
+                <p class="title" style="margin-top:0">No favorites yet</p>
+                <p class="hint">Click the star on any content to pin it here.</p>
+              </div>
+              <div id="fav-list" class="fav-list" hidden></div>
+            </aside>
+          </div>
+        </section>
+
+      </main>
+    </div>
+
+    <!-- Add Subject Modal -->
+    <div class="modal-backdrop" id="modal-subject" role="dialog" aria-modal="true" aria-labelledby="modal-subject-title">
+      <div class="modal">
+        <header>
+          <h2 id="modal-subject-title">Add Subject</h2>
+          <button class="close-x" type="button" data-close-modal aria-label="Close">
+            ✕
+          </button>
+        </header>
+
+        <form class="form" id="form-subject">
+          <div class="field">
+            <label for="subject-name">Subject name <span class="sr-only">(required)</span></label>
+            <input class="input" id="subject-name" name="name" type="text" placeholder="e.g. Biology" required />
+          </div>
+
+          <div class="field">
+            <label>Pick an emoji</label>
+            <div class="picker" id="emoji-picker" aria-label="Emoji picker"></div>
+            <div class="hintline">Tip: long-press cards to delete.</div>
+          </div>
+
+          <div class="field">
+            <label>Pick an accent color</label>
+            <div class="picker swatches" id="color-picker" aria-label="Color picker"></div>
+          </div>
+
+          <footer>
+            <button class="btn secondary" type="button" data-close-modal>Cancel</button>
+            <button class="btn" type="submit">Save</button>
+          </footer>
+        </form>
+      </div>
+    </div>
+
+    <!-- Add Topic Modal -->
+    <div class="modal-backdrop" id="modal-topic" role="dialog" aria-modal="true" aria-labelledby="modal-topic-title">
+      <div class="modal">
+        <header>
+          <h2 id="modal-topic-title">Add Topic</h2>
+          <button class="close-x" type="button" data-close-modal aria-label="Close">
+            ✕
+          </button>
+        </header>
+
+        <form class="form" id="form-topic">
+          <div class="field">
+            <label for="topic-title">Topic title <span class="sr-only">(required)</span></label>
+            <input class="input" id="topic-title" name="title" type="text" placeholder="e.g. Cells" required />
+          </div>
+
+          <div class="field">
+            <label for="topic-desc">Short description</label>
+            <textarea class="textarea" id="topic-desc" name="description" placeholder="What will you learn in this topic?"></textarea>
+          </div>
+
+          <footer>
+            <button class="btn secondary" type="button" data-close-modal>Cancel</button>
+            <button class="btn" type="submit">Save</button>
+          </footer>
+        </form>
+      </div>
+    </div>
+
+    <!-- Add Content Modal -->
+    <div class="modal-backdrop" id="modal-content" role="dialog" aria-modal="true" aria-labelledby="modal-content-title">
+      <div class="modal">
+        <header>
+          <h2 id="modal-content-title">Add Content</h2>
+          <button class="close-x" type="button" data-close-modal aria-label="Close">
+            ✕
+          </button>
+        </header>
+
+        <form class="form" id="form-content">
+          <div class="field">
+            <label>Type</label>
+            <div class="tabs" id="type-tabs" aria-label="Content type"></div>
+          </div>
+
+          <div class="field">
+            <label for="content-title">Title</label>
+            <input class="input" id="content-title" name="title" type="text" placeholder="e.g. Mitosis" />
+          </div>
+
+          <div class="field">
+            <label>Details (optional)</label>
+            <div class="meta-grid">
+              <div class="field" style="margin:0">
+                <label for="content-tags">Tags</label>
+                <input class="input" id="content-tags" name="tags" type="text" placeholder="e.g. exam, important" />
+              </div>
+              <div class="field" style="margin:0">
+                <label for="content-source">Source link</label>
+                <input class="input" id="content-source" name="source" type="url" placeholder="https://…" />
+              </div>
+            </div>
+            <div class="hintline">Tip: Switch topics/subjects anytime — everything saves offline.</div>
+          </div>
+
+          <div class="field">
+            <label>Body <span class="sr-only">(required)</span></label>
+            <div id="content-toolbar"></div>
+            <div id="content-editor" aria-label="Rich content editor"></div>
+            <textarea class="sr-only" id="content-body" name="body" required></textarea>
+          </div>
+
+          <footer>
+            <button class="btn secondary" type="button" data-close-modal>Cancel</button>
+            <button class="btn" type="submit">Save</button>
+          </footer>
+        </form>
+      </div>
+    </div>
+
+    <!-- View Content Modal -->
+    <div class="modal-backdrop" id="modal-view" role="dialog" aria-modal="true" aria-labelledby="modal-view-title">
+      <div class="modal">
+        <header>
+          <h2 id="modal-view-title">Content</h2>
+          <button class="close-x" type="button" data-close-modal aria-label="Close">
+            ✕
+          </button>
+        </header>
+
+        <div class="panel" style="padding:14px">
+          <div class="row" style="margin-bottom:10px; align-items:flex-start">
+            <div style="min-width:0">
+              <div id="view-badges" style="display:flex; gap:8px; flex-wrap:wrap"></div>
+              <h3 id="view-title" style="margin:10px 0 0; font-size:18px; letter-spacing:0.2px"></h3>
+              <div id="view-meta" style="margin-top:10px; display:flex; gap:8px; flex-wrap:wrap"></div>
+            </div>
+            <div class="content-actions">
+              <button class="iconbtn" id="btn-view-fav" type="button" aria-label="Toggle favorite">☆</button>
+              <button class="iconbtn" id="btn-view-edit" type="button" aria-label="Edit content">✏️</button>
+              <button class="iconbtn danger" id="btn-view-delete" type="button" aria-label="Delete content">🗑️</button>
+            </div>
+          </div>
+          <div id="view-body" class="rich-body"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/quill@1.3.7/dist/quill.min.js"></script>
+
+    <script type="module">
+      /**
+       * LearnSpace (single-file, offline-first)
+       *
+       * Code organization:
+       * - State & constants
+       * - IndexedDB wrapper (Promise-based)
+       * - UI helpers (rendering, modals, validation, long-press delete)
+       * - Screen controllers (home/subject/content)
+       * - Event wiring
+       * - Offline Service Worker (registered from a Blob)
+       */
+
+      // ----------------------------
+      // State & constants
+      // ----------------------------
+
+      let state = {
+        currentSubjectId: null,
+        currentTopicId: null,
+        currentScreen: "home", // 'home' | 'subject' | 'content'
+      };
+
+      const EMOJIS = ["📚", "🔬", "🧮", "🌍", "💻", "🎨"];
+      const SUBJECT_COLORS = [
+        { id: "violet", value: "#7c6af7" },
+        { id: "teal", value: "#2dd4bf" },
+        { id: "coral", value: "#f97066" },
+        { id: "amber", value: "#fbbf24" },
+        { id: "sky", value: "#38bdf8" },
+        { id: "rose", value: "#fb7185" },
+      ];
+
+      const CONTENT_TYPES = [
+        { id: "note", label: "Note" },
+        { id: "definition", label: "Definition" },
+        { id: "example", label: "Example" },
+        { id: "quiz", label: "Quiz" },
+        { id: "summary", label: "Summary" },
+      ];
+
+      const $ = (sel, root = document) => root.querySelector(sel);
+      const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+      const nowISO = () => new Date().toISOString();
+
+      // ----------------------------
+      // Theme (light/dark)
+      // ----------------------------
+
+      const theme = (() => {
+        const KEY = "learnspace.theme";
+        const getPreferred = () => {
+          const saved = localStorage.getItem(KEY);
+          if (saved === "light" || saved === "dark") return saved;
+          const sysDark = window.matchMedia?.("(prefers-color-scheme: dark)")?.matches;
+          return sysDark ? "dark" : "light";
+        };
+        const apply = (t) => {
+          document.documentElement.dataset.theme = t;
+          localStorage.setItem(KEY, t);
+          const icon = $("#theme-icon");
+          const label = $("#theme-label");
+          if (icon) icon.textContent = t === "dark" ? "🌙" : "☀️";
+          if (label) label.textContent = t === "dark" ? "Dark" : "Light";
+        };
+        const toggle = () => {
+          const cur = document.documentElement.dataset.theme || getPreferred();
+          apply(cur === "dark" ? "light" : "dark");
+        };
+        return { getPreferred, apply, toggle };
+      })();
+
+      // ----------------------------
+      // IndexedDB (LearnDB v2)
+      // ----------------------------
+
+      const db = (() => {
+        const DB_NAME = "LearnDB";
+        const DB_VERSION = 2;
+        let _db = null;
+
+        const open = () =>
+          new Promise((resolve, reject) => {
+            const req = indexedDB.open(DB_NAME, DB_VERSION);
+
+            req.onupgradeneeded = () => {
+              const idb = req.result;
+              const v = req.transaction?.db?.version ?? DB_VERSION;
+
+              if (!idb.objectStoreNames.contains("subjects")) {
+                const subjects = idb.createObjectStore("subjects", {
+                  keyPath: "id",
+                  autoIncrement: true,
+                });
+                subjects.createIndex("createdAt", "createdAt", { unique: false });
+              }
+
+              if (!idb.objectStoreNames.contains("topics")) {
+                const topics = idb.createObjectStore("topics", {
+                  keyPath: "id",
+                  autoIncrement: true,
+                });
+                topics.createIndex("subjectId", "subjectId", { unique: false });
+                topics.createIndex("createdAt", "createdAt", { unique: false });
+              }
+
+              if (!idb.objectStoreNames.contains("contents")) {
+                const contents = idb.createObjectStore("contents", {
+                  keyPath: "id",
+                  autoIncrement: true,
+                });
+                contents.createIndex("topicId", "topicId", { unique: false });
+                contents.createIndex("order", "order", { unique: false });
+                contents.createIndex("createdAt", "createdAt", { unique: false });
+              }
+
+              if (!idb.objectStoreNames.contains("subjectNotes")) {
+                const notes = idb.createObjectStore("subjectNotes", {
+                  keyPath: "subjectId",
+                });
+                notes.createIndex("updatedAt", "updatedAt", { unique: false });
+              }
+            };
+
+            req.onsuccess = () => {
+              _db = req.result;
+              _db.onversionchange = () => {
+                _db?.close?.();
+              };
+              resolve(_db);
+            };
+
+            req.onerror = () => reject(req.error);
+          });
+
+        const getDb = async () => {
+          if (_db) return _db;
+          return await open();
+        };
+
+        const txStore = async (storeName, mode, fn) => {
+          const idb = await getDb();
+          return await new Promise((resolve, reject) => {
+            const tx = idb.transaction(storeName, mode);
+            const store = tx.objectStore(storeName);
+            const out = fn(store, tx);
+            tx.oncomplete = () => resolve(out);
+            tx.onerror = () => reject(tx.error);
+            tx.onabort = () => reject(tx.error);
+          });
+        };
+
+        const wrapReq = (req) =>
+          new Promise((resolve, reject) => {
+            req.onsuccess = () => resolve(req.result);
+            req.onerror = () => reject(req.error);
+          });
+
+        return {
+          async getAll(storeName, indexName, keyValue) {
+            return await txStore(storeName, "readonly", (store) => {
+              if (!indexName) return wrapReq(store.getAll());
+              const idx = store.index(indexName);
+              return wrapReq(idx.getAll(IDBKeyRange.only(keyValue)));
+            });
+          },
+          async add(storeName, data) {
+            return await txStore(storeName, "readwrite", (store) => wrapReq(store.add(data)));
+          },
+          async put(storeName, data) {
+            return await txStore(storeName, "readwrite", (store) => wrapReq(store.put(data)));
+          },
+          async delete(storeName, id) {
+            return await txStore(storeName, "readwrite", (store) => wrapReq(store.delete(id)));
+          },
+        };
+      })();
+
+      // ----------------------------
+      // UI helpers
+      // ----------------------------
+
+      const toast = (() => {
+        const el = $("#toast");
+        let t = null;
+        return {
+          show(message, { icon = "✅", ms = 1600 } = {}) {
+            el.textContent = "";
+            const span = document.createElement("span");
+            span.textContent = icon;
+            const msg = document.createElement("span");
+            msg.textContent = message;
+            el.append(span, msg);
+            el.classList.add("show");
+            clearTimeout(t);
+            t = setTimeout(() => el.classList.remove("show"), ms);
+          },
+        };
+      })();
+
+      const setScreen = async (screen) => {
+        state.currentScreen = screen;
+        const screens = $$(".screen");
+        for (const s of screens) {
+          const isActive = s.dataset.screen === screen;
+          s.classList.toggle("active", isActive);
+          s.classList.remove("visible");
+        }
+        requestAnimationFrame(() => {
+          const active = $(`.screen[data-screen="${screen}"]`);
+          active?.classList.add("visible");
+        });
+      };
+
+      const escapeHtml = (str) =>
+        String(str)
+          .replaceAll("&", "&amp;")
+          .replaceAll("<", "&lt;")
+          .replaceAll(">", "&gt;")
+          .replaceAll('"', "&quot;")
+          .replaceAll("'", "&#039;");
+
+      const isQuillReady = () => typeof window !== "undefined" && typeof window.Quill === "function";
+
+      const makeQuill = (toolbarEl, editorEl, { placeholder } = {}) => {
+        if (!isQuillReady()) return null;
+        toolbarEl.innerHTML = `
+          <span class="ql-formats">
+            <select class="ql-header">
+              <option selected></option>
+              <option value="1"></option>
+              <option value="2"></option>
+            </select>
+            <button class="ql-bold"></button>
+            <button class="ql-italic"></button>
+            <button class="ql-underline"></button>
+            <button class="ql-strike"></button>
+          </span>
+          <span class="ql-formats">
+            <button class="ql-blockquote"></button>
+            <button class="ql-code-block"></button>
+          </span>
+          <span class="ql-formats">
+            <button class="ql-list" value="ordered"></button>
+            <button class="ql-list" value="bullet"></button>
+            <button class="ql-indent" value="-1"></button>
+            <button class="ql-indent" value="+1"></button>
+          </span>
+          <span class="ql-formats">
+            <button class="ql-link"></button>
+            <button class="ql-clean"></button>
+          </span>
+        `;
+        return new Quill(editorEl, {
+          theme: "snow",
+          placeholder: placeholder || "Write…",
+          modules: { toolbar: toolbarEl },
+        });
+      };
+
+      const truncate = (s, n) => {
+        const t = String(s ?? "").trim();
+        if (!t) return "";
+        return t.length <= n ? t : t.slice(0, Math.max(0, n - 1)) + "…";
+      };
+
+      const setHidden = (el, hidden) => {
+        if (!el) return;
+        el.hidden = hidden;
+        // Extra safety: some environments/styles can behave oddly with [hidden].
+        el.style.display = hidden ? "none" : "";
+      };
+
+      const validateRequired = (els) => {
+        let ok = true;
+        for (const el of els) {
+          const v = (el.value ?? "").toString().trim();
+          const isOk = v.length > 0;
+          el.classList.toggle("invalid", !isOk);
+          if (!isOk) ok = false;
+        }
+        return ok;
+      };
+
+      const modal = (() => {
+        let openId = null;
+
+        const open = (id) => {
+          const el = $(`#${id}`);
+          if (!el) return;
+          el.classList.add("open");
+          openId = id;
+          const first = el.querySelector("input, textarea, button, [tabindex]");
+          setTimeout(() => first?.focus?.(), 0);
+        };
+
+        const close = (id = openId) => {
+          const el = id ? $(`#${id}`) : null;
+          if (!el) return;
+          el.classList.remove("open");
+          openId = null;
+          $$(".invalid", el).forEach((x) => x.classList.remove("invalid"));
+        };
+
+        document.addEventListener("click", (e) => {
+          const t = e.target;
+          if (!(t instanceof HTMLElement)) return;
+          if (t.matches("[data-close-modal]")) {
+            const backdrop = t.closest(".modal-backdrop");
+            close(backdrop?.id);
+          }
+          if (t.classList.contains("modal-backdrop")) {
+            close(t.id);
+          }
+        });
+
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "Escape") close();
+        });
+
+        return { open, close, get openId() { return openId; } };
+      })();
+
+      const longPress = (() => {
+        const PRESS_MS = 500;
+        let timer = null;
+        let activeEl = null;
+
+        const clear = () => {
+          if (timer) clearTimeout(timer);
+          timer = null;
+          activeEl = null;
+        };
+
+        const bind = (el, onLongPress) => {
+          const start = (e) => {
+            if (e.type === "mousedown" && e.button !== 0) return;
+            clear();
+            activeEl = el;
+            timer = setTimeout(() => {
+              timer = null;
+              onLongPress();
+            }, PRESS_MS);
+          };
+          const cancel = () => clear();
+
+          el.addEventListener("mousedown", start);
+          el.addEventListener("touchstart", start, { passive: true });
+          el.addEventListener("mousemove", cancel);
+          el.addEventListener("touchmove", cancel, { passive: true });
+          el.addEventListener("mouseleave", cancel);
+          el.addEventListener("mouseup", cancel);
+          el.addEventListener("touchend", cancel);
+          el.addEventListener("touchcancel", cancel);
+        };
+
+        return { bind };
+      })();
+
+      const attachDeleteTooltip = (cardEl, { message, onConfirm }) => {
+        const existing = $(".tooltip", cardEl);
+        if (existing) existing.remove();
+
+        const tip = document.createElement("div");
+        tip.className = "tooltip";
+        tip.innerHTML = `
+          <p>${escapeHtml(message)}</p>
+          <div class="actions">
+            <button class="btn secondary" type="button" data-act="cancel">Cancel</button>
+            <button class="btn danger" type="button" data-act="delete">Delete</button>
+          </div>
+        `;
+        cardEl.appendChild(tip);
+
+        let outsideAbort = null;
+
+        const open = () => {
+          tip.classList.add("open");
+          outsideAbort?.abort?.();
+          outsideAbort = new AbortController();
+
+          document.addEventListener(
+            "pointerdown",
+            (e) => {
+              if (!tip.classList.contains("open")) return;
+              const t = e.target;
+              if (!(t instanceof Node)) return;
+              if (!cardEl.contains(t)) close();
+            },
+            { capture: true, signal: outsideAbort.signal },
+          );
+        };
+        const close = () => {
+          tip.classList.remove("open");
+          outsideAbort?.abort?.();
+          outsideAbort = null;
+        };
+
+        tip.addEventListener("click", async (e) => {
+          const t = e.target;
+          if (!(t instanceof HTMLElement)) return;
+          const act = t.getAttribute("data-act");
+          if (act === "cancel") {
+            close();
+          } else if (act === "delete") {
+            close();
+            await onConfirm();
+          }
+        });
+
+        return { open, close };
+      };
+
+      // ----------------------------
+      // Data helpers
+      // ----------------------------
+
+      const getSubjectById = async (id) => {
+        const all = await db.getAll("subjects");
+        return all.find((s) => s.id === id) ?? null;
+      };
+
+      const getTopicById = async (id) => {
+        const all = await db.getAll("topics");
+        return all.find((t) => t.id === id) ?? null;
+      };
+
+      const cascadeDeleteSubject = async (subjectId) => {
+        const topics = await db.getAll("topics", "subjectId", subjectId);
+        for (const topic of topics) {
+          await cascadeDeleteTopic(topic.id);
+        }
+        await db.delete("subjects", subjectId);
+      };
+
+      const cascadeDeleteTopic = async (topicId) => {
+        const contents = await db.getAll("contents", "topicId", topicId);
+        for (const c of contents) await db.delete("contents", c.id);
+        await db.delete("topics", topicId);
+      };
+
+      const deleteContent = async (contentId) => {
+        await db.delete("contents", contentId);
+      };
+
+      const setFavorite = async (contentId, favorite) => {
+        const all = await db.getAll("contents");
+        const row = all.find((c) => c.id === contentId);
+        if (!row) return;
+        row.favorite = !!favorite;
+        row.updatedAt = nowISO();
+        await db.put("contents", row);
+      };
+
+      // ----------------------------
+      // View content modal
+      // ----------------------------
+
+      let viewContentId = null;
+      let viewContentFavorite = false;
+
+      const openViewModal = ({ topic, content, index }) => {
+        viewContentId = content?.id ?? null;
+        viewContentFavorite = !!content?.favorite;
+
+        $("#modal-view-title").textContent = topic?.title ? `${topic.title}` : "Content";
+        $("#view-title").textContent = content?.title?.trim()
+          ? content.title.trim()
+          : CONTENT_TYPES.find((t) => t.id === content?.type)?.label || "Content";
+
+        const badges = $("#view-badges");
+        badges.textContent = "";
+        const b1 = document.createElement("span");
+        b1.className = `badge ${content.type}`;
+        b1.textContent = content.type;
+        badges.appendChild(b1);
+        const b2 = document.createElement("span");
+        b2.className = "pill";
+        b2.textContent = `#${content.order ?? index + 1}`;
+        badges.appendChild(b2);
+
+        const meta = $("#view-meta");
+        meta.textContent = "";
+        const tags = Array.isArray(content.tags) ? content.tags.filter(Boolean) : [];
+        if (tags.length) {
+          const el = document.createElement("span");
+          el.className = "pill";
+          el.textContent = `🏷️ ${tags.join(", ")}`;
+          meta.appendChild(el);
+        }
+        if (content.sourceUrl) {
+          const a = document.createElement("a");
+          a.className = "pill";
+          a.href = content.sourceUrl;
+          a.target = "_blank";
+          a.rel = "noreferrer";
+          a.textContent = "Source";
+          meta.appendChild(a);
+        }
+        const date = content.createdAt ? new Date(content.createdAt) : null;
+        if (date && !Number.isNaN(date.getTime())) {
+          const el = document.createElement("span");
+          el.className = "pill";
+          el.textContent = date.toLocaleString();
+          meta.appendChild(el);
+        }
+
+        const body = $("#view-body");
+        body.innerHTML =
+          content.bodyFormat === "html" ? (content.bodyHtml || "") : escapeHtml(content.body || "");
+
+        const starBtn = $("#btn-view-fav");
+        if (starBtn) starBtn.textContent = viewContentFavorite ? "★" : "☆";
+
+        modal.open("modal-view");
+      };
+
+      // ----------------------------
+      // Render: Home screen
+      // ----------------------------
+
+      const renderHome = async () => {
+        setHidden($("#home-loading"), false);
+        setHidden($("#home-layout"), true);
+        setHidden($("#home-empty"), true);
+
+        try {
+          const subjects = await db.getAll("subjects");
+          const topics = await db.getAll("topics");
+          const contents = await db.getAll("contents");
+
+          const topicCountBySubject = new Map();
+          for (const t of topics) {
+            topicCountBySubject.set(t.subjectId, (topicCountBySubject.get(t.subjectId) ?? 0) + 1);
+          }
+
+          if (subjects.length === 0) {
+            setHidden($("#home-empty"), false);
+            return;
+          }
+
+          renderHomeFavorites({ subjects, topics, contents });
+
+          const grid = $("#subjects-grid");
+          grid.textContent = "";
+          for (const s of subjects.sort((a, b) => (a.createdAt ?? "").localeCompare(b.createdAt ?? ""))) {
+            const card = document.createElement("div");
+            card.className = "card";
+            card.style.setProperty("--accent", s.color || "#7c6af7");
+            card.innerHTML = `
+              <div class="accent-bar"></div>
+              <div style="position:absolute; right:10px; top:10px; z-index:2">
+                <button class="iconbtn danger" type="button" data-del-subject="${escapeHtml(String(s.id))}" aria-label="Delete subject">🗑️</button>
+              </div>
+              <div class="subject-emoji">${escapeHtml(s.emoji || "📚")}</div>
+              <div class="subject-name">${escapeHtml(s.name || "Untitled")}</div>
+              <div class="subject-meta">
+                <span class="pill">${topicCountBySubject.get(s.id) ?? 0} topics</span>
+                <span class="muted">${escapeHtml(new Date(s.createdAt).toLocaleDateString())}</span>
+              </div>
+            `;
+
+            card.addEventListener("click", () => {
+              state.currentSubjectId = s.id;
+              state.currentTopicId = null;
+              goSubject();
+            });
+
+            const tooltip = attachDeleteTooltip(card, {
+              message: `Delete “${s.name}” and everything inside it?`,
+              onConfirm: async () => {
+                await cascadeDeleteSubject(s.id);
+                toast.show("Subject deleted", { icon: "🗑️" });
+                await renderHome();
+              },
+            });
+            longPress.bind(card, () => tooltip.open());
+            $(".iconbtn[data-del-subject]", card)?.addEventListener("click", (e) => {
+              e.preventDefault();
+              e.stopPropagation();
+              tooltip.open();
+            });
+
+            grid.appendChild(card);
+          }
+
+          setHidden($("#home-layout"), false);
+        } catch (err) {
+          console.error(err);
+          toast.show("Failed to load subjects", { icon: "⚠️", ms: 2600 });
+          setHidden($("#home-empty"), false);
+        } finally {
+          setHidden($("#home-loading"), true);
+        }
+      };
+
+      const renderHomeFavorites = ({ subjects, topics, contents }) => {
+        const favs = contents.filter((c) => !!c.favorite);
+        $("#home-fav-count").textContent = String(favs.length);
+
+        const empty = $("#home-fav-empty");
+        const list = $("#home-fav-list");
+        list.textContent = "";
+
+        if (favs.length === 0) {
+          setHidden(empty, false);
+          setHidden(list, true);
+          return;
+        }
+
+        setHidden(empty, true);
+        setHidden(list, false);
+
+        const subjById = new Map(subjects.map((s) => [s.id, s]));
+        const topicById = new Map(topics.map((t) => [t.id, t]));
+
+        const ordered = favs
+          .slice()
+          .sort((a, b) => (b.updatedAt ?? b.createdAt ?? "").localeCompare(a.updatedAt ?? a.createdAt ?? ""));
+
+        for (const c of ordered.slice(0, 20)) {
+          const topic = topicById.get(c.topicId);
+          const subject = topic ? subjById.get(topic.subjectId) : null;
+          const title =
+            c.title?.trim() ? c.title.trim() : CONTENT_TYPES.find((t) => t.id === c.type)?.label || "Content";
+
+          const item = document.createElement("div");
+          item.className = "fav-item";
+          item.innerHTML = `
+            <span class="badge ${escapeHtml(c.type)}">${escapeHtml(c.type)}</span>
+            <p class="fav-title">${escapeHtml(title)}</p>
+            <p class="fav-sub">${escapeHtml(
+              `${subject?.name ? subject.name + " • " : ""}${topic?.title ? topic.title : ""}`.trim() || "—",
+            )}</p>
+          `;
+          item.addEventListener("click", async () => {
+            await openFavoriteFromHome(c.id);
+          });
+          list.appendChild(item);
+        }
+      };
+
+      const openFavoriteFromHome = async (contentId) => {
+        const contents = await db.getAll("contents");
+        const c = contents.find((x) => x.id === contentId);
+        if (!c) return;
+        const topic = await getTopicById(c.topicId);
+        if (!topic) return;
+        const subject = await getSubjectById(topic.subjectId);
+        if (!subject) return;
+
+        state.currentSubjectId = subject.id;
+        state.currentTopicId = topic.id;
+        await goContent();
+
+        // Wait one frame so the list is in the DOM.
+        requestAnimationFrame(() => openViewModal({ topic, content: c, index: 0 }));
+      };
+
+      // ----------------------------
+      // Render: Subject screen
+      // ----------------------------
+
+      const renderSubject = async () => {
+        setHidden($("#subject-loading"), false);
+        setHidden($("#topics-list"), true);
+        setHidden($("#subject-empty"), true);
+
+        const subjectId = state.currentSubjectId;
+        const subject = await getSubjectById(subjectId);
+        if (!subject) {
+          state.currentSubjectId = null;
+          await goHome();
+          return;
+        }
+
+        $("#subject-heading").textContent = `${subject.emoji || "📚"} ${subject.name || "Subject"}`;
+        $("#subject-subtitle").textContent = "Pick a topic or add a new one.";
+
+        const crumbs = $("#crumbs-subject");
+        crumbs.textContent = "";
+        crumbs.appendChild(makeCrumb("Home", () => goHome(), false));
+        crumbs.appendChild(makeSep());
+        crumbs.appendChild(makeCrumb(subject.name || "Subject", () => {}, true));
+
+        const topics = await db.getAll("topics", "subjectId", subjectId);
+        const contents = await db.getAll("contents");
+        const contentCountByTopic = new Map();
+        for (const c of contents) {
+          contentCountByTopic.set(c.topicId, (contentCountByTopic.get(c.topicId) ?? 0) + 1);
+        }
+
+        setHidden($("#subject-loading"), true);
+
+        if (topics.length === 0) {
+          setHidden($("#subject-empty"), false);
+          return;
+        }
+
+        const list = $("#topics-list");
+        list.textContent = "";
+        for (const t of topics.sort((a, b) => (a.createdAt ?? "").localeCompare(b.createdAt ?? ""))) {
+          const card = document.createElement("div");
+          card.className = "card topic-card";
+          card.style.setProperty("--accent", subject.color || "#7c6af7");
+          card.innerHTML = `
+            <div class="accent-bar"></div>
+            <div class="row" style="align-items:flex-start">
+              <div style="min-width:0">
+                <p class="topic-title">${escapeHtml(t.title || "Untitled topic")}</p>
+                <p class="topic-desc">${escapeHtml(truncate(t.description || "", 120) || "No description yet.")}</p>
+              </div>
+              <div style="display:flex; gap:8px; align-items:center">
+                <span class="pill">${contentCountByTopic.get(t.id) ?? 0} items</span>
+                <button class="iconbtn danger" type="button" data-del-topic="${escapeHtml(String(t.id))}" aria-label="Delete topic">🗑️</button>
+              </div>
+            </div>
+          `;
+
+          card.addEventListener("click", () => {
+            state.currentTopicId = t.id;
+            goContent();
+          });
+
+          const tooltip = attachDeleteTooltip(card, {
+            message: `Delete topic “${t.title}” and its content?`,
+            onConfirm: async () => {
+              await cascadeDeleteTopic(t.id);
+              toast.show("Topic deleted", { icon: "🗑️" });
+              await renderSubject();
+            },
+          });
+          longPress.bind(card, () => tooltip.open());
+          $(".iconbtn[data-del-topic]", card)?.addEventListener("click", (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            tooltip.open();
+          });
+
+          list.appendChild(card);
+        }
+        setHidden(list, false);
+      };
+
+      // ----------------------------
+      // Render: Content screen
+      // ----------------------------
+
+      const renderContent = async () => {
+        setHidden($("#content-loading"), false);
+        setHidden($("#content-layout"), true);
+        setHidden($("#content-empty"), true);
+
+        const subject = await getSubjectById(state.currentSubjectId);
+        const topic = await getTopicById(state.currentTopicId);
+        if (!subject || !topic || topic.subjectId !== subject.id) {
+          await goSubject();
+          return;
+        }
+
+        $("#topic-heading").textContent = topic.title || "Topic";
+        $("#topic-subtitle").textContent = truncate(topic.description || "", 160) || "Add content blocks in the order you want to study.";
+
+        const crumbs = $("#crumbs-content");
+        crumbs.textContent = "";
+        crumbs.appendChild(makeCrumb("Home", () => goHome(), false));
+        crumbs.appendChild(makeSep());
+        crumbs.appendChild(makeCrumb(subject.name || "Subject", () => goSubject(), false));
+        crumbs.appendChild(makeSep());
+        crumbs.appendChild(makeCrumb(topic.title || "Topic", () => {}, true));
+
+        const contents = await db.getAll("contents", "topicId", topic.id);
+        const ordered = contents
+          .slice()
+          .sort((a, b) => (a.order ?? 0) - (b.order ?? 0) || (a.createdAt ?? "").localeCompare(b.createdAt ?? ""));
+
+        setHidden($("#content-loading"), true);
+
+        if (ordered.length === 0) {
+          setHidden($("#content-empty"), false);
+          return;
+        }
+
+        const layout = $("#content-layout");
+        const list = $("#content-list");
+        list.textContent = "";
+
+        ordered.forEach((c, idx) => {
+          const block = document.createElement("article");
+          block.className = `content-block ${c.type}`;
+          block.style.setProperty("--accent", subject.color || "#7c6af7");
+
+          const title = c.title?.trim() ? c.title.trim() : CONTENT_TYPES.find((t) => t.id === c.type)?.label;
+
+          const tags = Array.isArray(c.tags) ? c.tags.filter(Boolean) : [];
+          const metaParts = [
+            c.sourceUrl ? `<a class="pill" href="${escapeHtml(c.sourceUrl)}" target="_blank" rel="noreferrer">Source</a>` : "",
+            tags.length ? `<span class="pill">🏷️ ${escapeHtml(tags.join(", "))}</span>` : "",
+          ]
+            .filter(Boolean)
+            .join("");
+
+          block.innerHTML = `
+            <div class="head">
+              <div style="min-width:0">
+                <span class="badge ${escapeHtml(c.type)}">${escapeHtml(c.type)}</span>
+                <h3 style="margin-top:8px">${escapeHtml(title || "")}</h3>
+                <div style="margin-top:8px; display:flex; gap:8px; flex-wrap:wrap">${metaParts}</div>
+              </div>
+              <div class="content-actions">
+                <span class="pill">#${escapeHtml(String(c.order ?? idx + 1))}</span>
+                <button class="iconbtn" type="button" data-fav-content="${escapeHtml(String(c.id))}" aria-label="Favorite">
+                  ${c.favorite ? "★" : "☆"}
+                </button>
+                <button class="iconbtn danger" type="button" data-del-content="${escapeHtml(String(c.id))}" aria-label="Delete">🗑️</button>
+              </div>
+            </div>
+            <div class="body rich-body">${c.bodyFormat === "html" ? (c.bodyHtml || "") : escapeHtml(c.body || "")}</div>
+          `;
+
+          block.addEventListener("click", (e) => {
+            const t = e.target;
+            if (!(t instanceof HTMLElement)) return;
+            if (t.closest("[data-del-content]")) return;
+            if (t.closest("a")) return;
+            openViewModal({ subject, topic, content: c, index: idx });
+          });
+
+          list.appendChild(block);
+        });
+
+        renderFavoritesSidebar({ topic, ordered });
+        setHidden(layout, false);
+
+        // staggered fade-in (80ms apart)
+        $$(".content-block", list).forEach((el, i) => {
+          setTimeout(() => el.classList.add("show"), i * 80);
+        });
+      };
+
+      const renderFavoritesSidebar = ({ ordered }) => {
+        const favs = ordered.filter((c) => !!c.favorite);
+        $("#fav-count").textContent = String(favs.length);
+
+        const empty = $("#fav-empty");
+        const list = $("#fav-list");
+        list.textContent = "";
+
+        if (favs.length === 0) {
+          setHidden(empty, false);
+          setHidden(list, true);
+          return;
+        }
+
+        setHidden(empty, true);
+        setHidden(list, false);
+
+        for (const c of favs) {
+          const item = document.createElement("div");
+          item.className = "fav-item";
+          const title =
+            c.title?.trim() ? c.title.trim() : CONTENT_TYPES.find((t) => t.id === c.type)?.label || "Content";
+          item.innerHTML = `
+            <span class="badge ${escapeHtml(c.type)}">${escapeHtml(c.type)}</span>
+            <p class="fav-title">${escapeHtml(title)}</p>
+            <p class="fav-sub">${escapeHtml(truncate((c.bodyFormat === "text" ? (c.body || "") : (c.body || "")) || "", 70) || "")}</p>
+          `;
+          item.addEventListener("click", async () => {
+            const topic = await getTopicById(state.currentTopicId);
+            openViewModal({ topic, content: c, index: 0 });
+          });
+          list.appendChild(item);
+        }
+      };
+
+      // ----------------------------
+      // Breadcrumb helpers
+      // ----------------------------
+
+      const makeCrumb = (label, onClick, isCurrent) => {
+        const el = document.createElement("span");
+        el.className = `crumb${isCurrent ? " current" : ""}`;
+        el.textContent = label;
+        if (!isCurrent) el.addEventListener("click", onClick);
+        return el;
+      };
+
+      const makeSep = () => {
+        const el = document.createElement("span");
+        el.className = "sep";
+        el.textContent = "›";
+        return el;
+      };
+
+      // ----------------------------
+      // Navigation
+      // ----------------------------
+
+      const goHome = async () => {
+        state.currentSubjectId = null;
+        state.currentTopicId = null;
+        await setScreen("home");
+        await renderHome();
+      };
+
+      const goSubject = async () => {
+        state.currentTopicId = null;
+        await setScreen("subject");
+        await renderSubject();
+      };
+
+      const goContent = async () => {
+        await setScreen("content");
+        await renderContent();
+      };
+
+      // ----------------------------
+      // Modal setup
+      // ----------------------------
+
+      const setupSubjectModal = () => {
+        const emojiPicker = $("#emoji-picker");
+        const colorPicker = $("#color-picker");
+        const nameInput = $("#subject-name");
+
+        let selectedEmoji = EMOJIS[0];
+        let selectedColor = SUBJECT_COLORS[0].value;
+
+        const renderEmoji = () => {
+          emojiPicker.textContent = "";
+          for (const e of EMOJIS) {
+            const b = document.createElement("button");
+            b.type = "button";
+            b.className = "pick" + (e === selectedEmoji ? " selected" : "");
+            b.textContent = e;
+            b.addEventListener("click", () => {
+              selectedEmoji = e;
+              renderEmoji();
+            });
+            emojiPicker.appendChild(b);
+          }
+        };
+
+        const renderColors = () => {
+          colorPicker.textContent = "";
+          for (const c of SUBJECT_COLORS) {
+            const sw = document.createElement("button");
+            sw.type = "button";
+            sw.className = "swatch" + (c.value === selectedColor ? " selected" : "");
+            sw.style.background = c.value;
+            sw.setAttribute("aria-label", c.id);
+            sw.addEventListener("click", () => {
+              selectedColor = c.value;
+              renderColors();
+            });
+            colorPicker.appendChild(sw);
+          }
+        };
+
+        renderEmoji();
+        renderColors();
+
+        $("#form-subject").addEventListener("submit", async (e) => {
+          e.preventDefault();
+          const ok = validateRequired([nameInput]);
+          if (!ok) return;
+
+          const data = {
+            name: nameInput.value.trim(),
+            emoji: selectedEmoji,
+            color: selectedColor,
+            createdAt: nowISO(),
+          };
+          const id = await db.add("subjects", data);
+          modal.close("modal-subject");
+          nameInput.value = "";
+          selectedEmoji = EMOJIS[0];
+          selectedColor = SUBJECT_COLORS[0].value;
+          renderEmoji();
+          renderColors();
+          toast.show("Subject saved", { icon: "✨" });
+          await renderHome();
+
+          state.currentSubjectId = id;
+          await goSubject();
+        });
+      };
+
+      const setupTopicModal = () => {
+        const titleInput = $("#topic-title");
+        const descInput = $("#topic-desc");
+
+        $("#form-topic").addEventListener("submit", async (e) => {
+          e.preventDefault();
+          const ok = validateRequired([titleInput]);
+          if (!ok) return;
+
+          const subjectId = state.currentSubjectId;
+          if (!subjectId) return;
+
+          const data = {
+            subjectId,
+            title: titleInput.value.trim(),
+            description: descInput.value.trim(),
+            createdAt: nowISO(),
+          };
+          const id = await db.add("topics", data);
+          modal.close("modal-topic");
+          titleInput.value = "";
+          descInput.value = "";
+          toast.show("Topic saved", { icon: "✨" });
+          await renderSubject();
+
+          state.currentTopicId = id;
+          await goContent();
+        });
+      };
+
+      const setupContentModal = () => {
+        const tabs = $("#type-tabs");
+        const titleInput = $("#content-title");
+        const bodyInput = $("#content-body");
+        const tagsInput = $("#content-tags");
+        const sourceInput = $("#content-source");
+        const modalTitle = $("#modal-content-title");
+        const formEl = $("#form-content");
+        const submitBtn = formEl?.querySelector?.('button[type="submit"]') ?? null;
+
+        const toolbar = $("#content-toolbar");
+        const editor = $("#content-editor");
+        let quill = null;
+        let editingId = null;
+
+        let selectedType = "note";
+
+        const renderTabs = () => {
+          tabs.textContent = "";
+          for (const t of CONTENT_TYPES) {
+            const b = document.createElement("button");
+            b.type = "button";
+            b.className = "tab" + (t.id === selectedType ? " active" : "");
+            b.textContent = t.label;
+            b.addEventListener("click", () => {
+              selectedType = t.id;
+              renderTabs();
+            });
+            tabs.appendChild(b);
+          }
+        };
+
+        renderTabs();
+
+        const showPlainTextarea = (msg) => {
+          setHidden(toolbar, true);
+          setHidden(editor, true);
+          bodyInput.classList.remove("sr-only");
+          bodyInput.classList.add("textarea", "large");
+          bodyInput.placeholder = msg || "Write your content…";
+        };
+
+        const showRichEditor = () => {
+          setHidden(toolbar, false);
+          setHidden(editor, false);
+          bodyInput.classList.add("sr-only");
+        };
+
+        const ensureEditor = () => {
+          if (quill) return;
+          quill = makeQuill(toolbar, editor, { placeholder: "Write your content…" });
+          if (!quill) {
+            showPlainTextarea("Rich editor is unavailable (load once online). Write plain text for now…");
+            return;
+          }
+          showRichEditor();
+          quill.on("text-change", () => {
+            bodyInput.value = quill.getText().trim();
+          });
+          bodyInput.value = "";
+        };
+
+        // Expose for the open button to call (prevents race conditions).
+        window.__learnspaceEnsureContentEditor = ensureEditor;
+
+        const setMode = ({ mode }) => {
+          if (modalTitle) modalTitle.textContent = mode === "edit" ? "Edit Content" : "Add Content";
+          if (submitBtn) submitBtn.textContent = mode === "edit" ? "Update" : "Save";
+        };
+
+        const openForCreate = () => {
+          editingId = null;
+          setMode({ mode: "create" });
+          titleInput.value = "";
+          tagsInput.value = "";
+          sourceInput.value = "";
+          bodyInput.value = "";
+          quill?.setContents?.([]);
+          selectedType = "note";
+          renderTabs();
+        };
+
+        const openForEdit = async (contentId) => {
+          editingId = contentId;
+          setMode({ mode: "edit" });
+
+          const all = await db.getAll("contents");
+          const c = all.find((x) => x.id === contentId);
+          if (!c) {
+            toast.show("Content not found", { icon: "⚠️", ms: 2200 });
+            openForCreate();
+            return;
+          }
+
+          selectedType = c.type || "note";
+          renderTabs();
+          titleInput.value = c.title || "";
+          tagsInput.value = Array.isArray(c.tags) ? c.tags.join(", ") : "";
+          sourceInput.value = c.sourceUrl || "";
+
+          if (quill) {
+            showRichEditor();
+            quill.root.innerHTML = c.bodyFormat === "html" ? (c.bodyHtml || "") : escapeHtml(c.body || "");
+            const plain = quill.getText?.() ?? "";
+            bodyInput.value = plain.replace(/\\s+/g, " ").trim();
+          } else {
+            showPlainTextarea("Edit your content…");
+            bodyInput.value = c.body || "";
+          }
+        };
+
+        window.__learnspaceOpenContentCreate = openForCreate;
+        window.__learnspaceOpenContentEdit = openForEdit;
+
+        $("#form-content").addEventListener("submit", async (e) => {
+          e.preventDefault();
+          try {
+            // Always sync editor → textarea right before validating/saving.
+            if (quill) {
+              const plain = quill.getText?.() ?? "";
+              bodyInput.value = plain.replace(/\s+/g, " ").trim();
+            } else {
+              bodyInput.value = (bodyInput.value || "").toString().trim();
+            }
+
+            const ok = validateRequired([bodyInput]);
+            if (!ok) return;
+
+            const topicId = state.currentTopicId;
+            if (!topicId) {
+              toast.show("Select a topic first", { icon: "⚠️", ms: 2200 });
+              return;
+            }
+
+            const existing = await db.getAll("contents", "topicId", topicId);
+            const maxOrder = existing.reduce((m, c) => Math.max(m, Number(c.order ?? 0)), 0);
+
+            const tags = (tagsInput.value || "")
+              .split(",")
+              .map((x) => x.trim())
+              .filter(Boolean)
+              .slice(0, 12);
+
+            if (editingId) {
+              const all = await db.getAll("contents");
+              const prev = all.find((x) => x.id === editingId);
+              if (!prev) {
+                toast.show("Content not found", { icon: "⚠️", ms: 2200 });
+                return;
+              }
+              const updated = {
+                ...prev,
+                type: selectedType,
+                title: titleInput.value.trim(),
+                bodyFormat: quill ? "html" : "text",
+                body: bodyInput.value.trim(),
+                bodyHtml: quill ? quill.root.innerHTML : "",
+                tags,
+                sourceUrl: (sourceInput.value || "").trim(),
+                updatedAt: nowISO(),
+              };
+              await db.put("contents", updated);
+            } else {
+              const data = {
+                topicId,
+                type: selectedType,
+                title: titleInput.value.trim(),
+                bodyFormat: quill ? "html" : "text",
+                body: bodyInput.value.trim(),
+                bodyHtml: quill ? quill.root.innerHTML : "",
+                tags,
+                sourceUrl: (sourceInput.value || "").trim(),
+                order: maxOrder + 1,
+                createdAt: nowISO(),
+              };
+              await db.add("contents", data);
+            }
+
+            modal.close("modal-content");
+            titleInput.value = "";
+            tagsInput.value = "";
+            sourceInput.value = "";
+            bodyInput.value = "";
+            quill?.setContents?.([]);
+            editingId = null;
+            setMode({ mode: "create" });
+            selectedType = "note";
+            renderTabs();
+            toast.show("Content saved", { icon: "✨" });
+            await renderContent();
+          } catch (err) {
+            console.error(err);
+            toast.show("Save failed (see console)", { icon: "⚠️", ms: 2600 });
+          }
+        });
+
+      };
+
+      // ----------------------------
+      // Events
+      // ----------------------------
+
+      theme.apply(theme.getPreferred());
+      $("#btn-theme")?.addEventListener("click", () => theme.toggle());
+
+      $("#btn-add-subject").addEventListener("click", () => modal.open("modal-subject"));
+      $("#btn-add-topic").addEventListener("click", () => modal.open("modal-topic"));
+      $("#btn-add-content").addEventListener("click", () => {
+        try {
+          window.__learnspaceEnsureContentEditor?.();
+        } catch {}
+        window.__learnspaceOpenContentCreate?.();
+        modal.open("modal-content");
+      });
+      $("#btn-view-delete").addEventListener("click", async () => {
+        if (!viewContentId) return;
+        await deleteContent(viewContentId);
+        viewContentId = null;
+        modal.close("modal-view");
+        toast.show("Content deleted", { icon: "🗑️" });
+        await renderContent();
+      });
+
+      $("#btn-view-fav")?.addEventListener("click", async () => {
+        if (!viewContentId) return;
+        viewContentFavorite = !viewContentFavorite;
+        $("#btn-view-fav").textContent = viewContentFavorite ? "★" : "☆";
+        await setFavorite(viewContentId, viewContentFavorite);
+        toast.show(viewContentFavorite ? "Added to favorites" : "Removed from favorites", { icon: "⭐" });
+        await renderContent();
+      });
+
+      $("#btn-view-edit")?.addEventListener("click", async () => {
+        if (!viewContentId) return;
+        try {
+          window.__learnspaceEnsureContentEditor?.();
+        } catch {}
+        await window.__learnspaceOpenContentEdit?.(viewContentId);
+        modal.close("modal-view");
+        modal.open("modal-content");
+      });
+
+      document.addEventListener("click", async (e) => {
+        const t = e.target;
+        if (!(t instanceof HTMLElement)) return;
+        const favStr = t.closest("[data-fav-content]")?.getAttribute("data-fav-content");
+        if (favStr) {
+          e.preventDefault();
+          e.stopPropagation();
+          const id = Number(favStr);
+          if (!Number.isFinite(id)) return;
+          const all = await db.getAll("contents");
+          const row = all.find((c) => c.id === id);
+          if (!row) return;
+          const next = !row.favorite;
+          await setFavorite(id, next);
+          toast.show(next ? "Added to favorites" : "Removed from favorites", { icon: "⭐" });
+          await renderContent();
+          return;
+        }
+        const idStr = t.closest("[data-del-content]")?.getAttribute("data-del-content");
+        if (!idStr) return;
+        e.preventDefault();
+        e.stopPropagation();
+        const id = Number(idStr);
+        if (!Number.isFinite(id)) return;
+        await deleteContent(id);
+        toast.show("Content deleted", { icon: "🗑️" });
+        await renderContent();
+      });
+
+      // ----------------------------
+      // Offline: Service Worker (single-file)
+      // ----------------------------
+
+      const registerOffline = async () => {
+        if (!("serviceWorker" in navigator)) return;
+
+        // Note: Because this app is one HTML file, we cache just this URL and serve it for navigations.
+        const SW = `
+          const CACHE = "learnspace-v1";
+          const SHELL_URLS = ["./", "./index.html"];
+
+          self.addEventListener("install", (event) => {
+            event.waitUntil((async () => {
+              const cache = await caches.open(CACHE);
+              // Cache app shell so it loads offline after first successful load.
+              await cache.addAll(SHELL_URLS);
+              self.skipWaiting();
+            })());
+          });
+
+          self.addEventListener("activate", (event) => {
+            event.waitUntil((async () => {
+              const keys = await caches.keys();
+              await Promise.all(keys.map((k) => (k === CACHE ? null : caches.delete(k))));
+              self.clients.claim();
+            })());
+          });
+
+          self.addEventListener("fetch", (event) => {
+            const req = event.request;
+            if (req.method !== "GET") return;
+
+            const url = new URL(req.url);
+            const sameOrigin = url.origin === self.location.origin;
+
+            // Navigation: network-first, fallback to cached app shell.
+            if (req.mode === "navigate") {
+              event.respondWith((async () => {
+                try {
+                  const fresh = await fetch(req);
+                  const cache = await caches.open(CACHE);
+                  cache.put("./", fresh.clone());
+                  return fresh;
+                } catch {
+                  const cached = (await caches.match("./")) || (await caches.match("./index.html"));
+                  return cached || new Response("Offline. Load once while online to cache.", { status: 503 });
+                }
+              })());
+              return;
+            }
+
+            // Fonts and same-origin assets: stale-while-revalidate.
+            if (sameOrigin || url.hostname.includes("fonts.googleapis.com") || url.hostname.includes("fonts.gstatic.com")) {
+              event.respondWith((async () => {
+                const cache = await caches.open(CACHE);
+                const cached = await cache.match(req);
+                const fetchPromise = fetch(req).then((resp) => {
+                  if (resp && resp.ok) cache.put(req, resp.clone());
+                  return resp;
+                }).catch(() => null);
+                return cached || (await fetchPromise) || new Response("", { status: 504 });
+              })());
+            }
+          });
+        `;
+
+        const blob = new Blob([SW], { type: "text/javascript" });
+        const url = URL.createObjectURL(blob);
+        try {
+          await navigator.serviceWorker.register(url, { scope: "./" });
+        } finally {
+          URL.revokeObjectURL(url);
+        }
+      };
+
+      // ----------------------------
+      // Boot
+      // ----------------------------
+
+      setupSubjectModal();
+      setupTopicModal();
+      setupContentModal();
+
+      await goHome();
+      // Don't block UI on service worker registration (it can hang in some environments).
+      registerOffline().catch((e) => console.warn("SW register failed", e));
+    </script>
+  </body>
+</html>
